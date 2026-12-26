@@ -1,0 +1,9 @@
+id,station,lat,long,elevation_m,url
+USR0000ABUC,Buckskin Mountain,36.93060000,-112.19970000,1950.70000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000ABUC.dly
+USR0000AFOU,Four Springs,36.79390000,-112.04220000,1999.50000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000AFOU.dly
+USR0000APAR,Paria Point,36.72780000,-111.82190000,2205.20000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000APAR.dly
+USR0000AGUN,Gunsight,36.70440000,-112.58330000,1609.30000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000AGUN.dly
+USR0000AWAR,Warm Springs Canyon,36.70000000,-112.23000000,2441.40000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000AWAR.dly
+USR0000ADRY,Dry Park,36.45000000,-112.24000000,2653.60000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000ADRY.dly
+USR0000ALBE,Lindbergh Hill,36.28580000,-112.07940000,2682.20000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000ALBE.dly
+USR0000ACAN,Bright Angel,36.20470000,-112.06220000,2479.20000000,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USR0000ACAN.dly

@@ -1,0 +1,106 @@
+---
+title: "Spatially Adaptive Nonparametric Regression via Weighted Metric Ball Kernels"
+knit: >-
+  (function(inputFile, encoding = "UTF-8", ...) {
+    inputFile <- normalizePath(inputFile, winslash = "/", mustWork = TRUE)
+    rmarkdown::render(inputFile, encoding = encoding,
+                      output_file = "AKR_results.html",
+                      output_dir = dirname(dirname(inputFile)),
+                      knit_root_dir = dirname(inputFile))
+  })
+output:
+  html_document:
+    template: shell.html
+    theme: null
+    highlight: null
+    mathjax: null
+    self_contained: true
+    pandoc_args: ["--wrap=none"]
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, results = "asis", message = FALSE)
+
+# Read the tables and figures from the local run.
+summary_file <- "../results/simulation/mse_x100.csv"
+simulations <- "../results/figures_random"
+applications <- "../results/applications/figures"
+required <- c(
+  summary_file,
+  file.path(simulations, c("case1_random_n200.pdf", "case2_random_n300.pdf")),
+  file.path(applications, c("US_AZ_locator.pdf", "US_AZ_Warm_Springs.pdf",
+                            "World_daily.pdf", "Alps_daily.pdf"))
+)
+missing_files <- required[!file.exists(required)]
+if (length(missing_files)) {
+  stop("Run run_all.R from the project root before knitting. Missing files:\n",
+       paste(missing_files, collapse = "\n"), call. = FALSE)
+}
+results <- read.csv(summary_file, check.names = FALSE)
+columns <- grep("^n=", names(results), value = TRUE)
+
+# Show means and standard deviations at manuscript precision.
+mse_table <- function(id, title, grid) {
+  d <- results[results$case == paste0("case", id), ]
+  cells <- as.matrix(d[columns])
+  stopifnot(nrow(d) > 0, length(columns) > 0, !anyNA(cells), length(unique(d$B)) == 1)
+  for (j in seq_along(columns)) {
+    means <- as.numeric(sub(" .*", "", cells[, j]))
+    best <- means == min(means)
+    cells[best, j] <- sub("^([0-9.]+)", "<strong>\\1</strong>", cells[best, j])
+  }
+  cat('<h2><span>Table ', id, '</span>', title, '</h2>',
+      '<p>Grid MSE × 100, mean (SD) over ', d$B[1], ' replicates · ',
+      grid, ' evaluation points</p>', sep = "")
+  cat('<div class="scroll"><table><thead><tr><th scope="col">Method</th>')
+  for (key in columns) cat('<th scope="col"><i>n</i> = ', substring(key, 3), '</th>', sep = "")
+  cat('</tr></thead><tbody>')
+  for (i in seq_len(nrow(d))) {
+    label <- sub("^C([123])$", "<i>C</i> = \\1", d$method[i])
+    cat('<tr><th scope="row">', label,
+        '</th>', paste0('<td>', cells[i, ], '</td>', collapse = ""), '</tr>', sep = "")
+  }
+  cat('</tbody></table></div>')
+}
+
+# Embed each figure in the HTML for offline viewing.
+figure <- function(number, folder, file, caption) {
+  png <- pdftools::pdf_convert(file.path(folder, file), pages = 1, dpi = 185,
+                               filenames = tempfile(fileext = "-%d.%s"), verbose = FALSE)
+  on.exit(unlink(png))
+  cat('<figure><figcaption><span>Figure ', number, '</span>', caption,
+      '</figcaption><img alt="', caption, '" src="data:image/png;base64,',
+      base64enc::base64encode(png), '"></figure>', sep = "")
+}
+```
+
+```{r case1}
+cat('<section id="case1">')
+mse_table(1, "Case 1. Sawtooth wave", "1,000")
+figure(3, simulations, "case1_random_n200.pdf",
+       "True and fitted curves for a selected random sample (n = 200).")
+cat('</section>')
+```
+
+```{r case2}
+cat('<section id="case2">')
+mse_table(2, "Case 2. Two Gaussian peaks", "10,000")
+figure(4, simulations, "case2_random_n300.pdf",
+       "True and fitted surfaces for a selected random sample (n = 300).")
+cat('</section>')
+```
+
+```{r us}
+cat('<section id="us"><h2>United States</h2><p>15 February 2021 · 2,145 locations · Daily mean temperature (°F)</p>')
+figure(5, applications, "US_AZ_locator.pdf", "Observed temperatures and full-sample fits.")
+figure(6, applications, "US_AZ_Warm_Springs.pdf",
+       "Warm Springs Canyon, Arizona. Squares mark fitting locations and circles mark supplementary stations.")
+cat('</section>')
+```
+
+```{r world}
+cat('<section id="world"><h2>Global temperatures</h2><p>11 August 2021 · 4,869 locations · Daily mean temperature (°F)</p>')
+figure(7, applications, "World_daily.pdf", "Observed temperatures and full-sample fits.")
+figure(8, applications, "Alps_daily.pdf", "Western Alps. The transect runs from Sion through Pian Rosa to Torino Caselle.")
+cat('</section>')
+```

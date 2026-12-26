@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$ · Results</title>
+<style>
+* {box-sizing:border-box}
+body {width:min(940px,92%);margin:0 auto;color:#152f42;font:16px/1.45 Arial,sans-serif}
+header {padding:36px 0 18px}
+h1,h2 {font:normal clamp(24px,3.7vw,36px)/1.16 Georgia,serif;letter-spacing:-.018em;margin:0;text-wrap:balance}
+nav {display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:18px}
+a,span {color:#08665e;font:600 14px/1.4 Arial,sans-serif;letter-spacing:.01em}
+a {text-underline-offset:4px;text-decoration-color:#96bcb7}
+a:hover {text-decoration-color:currentColor}
+section {padding:27px 0 36px;border-top:1px solid #b5c5cc}
+h2 {font-size:clamp(21px,3.1vw,29px)}
+span {display:inline-block;margin-right:14px;white-space:nowrap}
+h2 span {vertical-align:middle}
+p,small {color:#485f70;margin:8px 0 0;font-size:15px}
+small {display:block;font-size:14px}
+.scroll {overflow-x:auto;margin-top:17px}
+table {border-collapse:collapse;width:100%;border-block:1.5px solid #152f42;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td {font-weight:400;text-align:right;padding:6px 14px}
+th:first-child {text-align:left}
+thead th {font-weight:600}
+tbody tr {border-top:1px solid #e6ebef}
+tbody tr:first-child,tbody tr:nth-child(5) {border-color:#a6bac1}
+tbody tr:first-child {background:#edf6f3}
+sup {font-size:.73em;line-height:0}
+figure {margin:28px 0 0;break-inside:avoid}
+figcaption {margin:0 0 12px}
+img {width:100%;height:auto;display:block}
+@media(max-width:640px){
+ header {padding-top:20px}nav {gap:8px 14px}a,span {font-size:13px}
+ body,p,small {font-size:14px}th,td {padding:6px 3px}
+ table {font-size:clamp(12px,2.8vw,14px)}
+ span {margin-right:9px}
+}
+@page {size:A4;margin:14mm 14mm}
+@media print {
+ header {padding:0 0 5mm}nav {display:none}
+ body {width:100%;font-size:10pt}h1 {font-size:17pt}h2 {font-size:15pt}
+ p,small,span {font-size:9pt}section {padding:4mm 0 0}
+ section+section {break-before:page;border:0}
+ th,td {padding:1.35mm 2.3mm}.scroll {overflow:visible;margin-top:3mm}
+ figure {margin-top:5mm}figcaption {margin-bottom:2mm}
+ img {max-height:140mm;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>$title$</h1>
+<nav aria-label="Results"><a href="#case1">Case 1</a><a href="#case2">Case 2</a><a href="#us">United States</a><a href="#world">World</a></nav>
+</header>
+<main>$body$</main>
+</body>
+</html>

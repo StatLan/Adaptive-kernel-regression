@@ -1,0 +1,2 @@
+"KRLS","n","sigma_chord2","kernel_distance","lambda","lambda_method","approx","seed","nystrom_m","landmark_method","W_min_eigenvalue","W_negative_below_minus_1e_8","W_floored","trace_H"
+"1.7.1",4869,0.470674361881381,"unit_sphere_chord",2.1680219763542,"loo","nystrom",1234,500,"random",-4.35019918339736e-15,0,401,32.4351847038102
